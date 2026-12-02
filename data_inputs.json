@@ -1,0 +1,52 @@
+{
+  "prompts": [
+    {
+      "name": "principal",
+      "type": "float",
+      "prompt": "Enter your principal (starting amount)",
+      "options" : null,
+      "required": true,
+      "value": null
+    },
+    {
+      "name": "interest_rate",
+      "type": "float",
+      "prompt": "Enter your interest rate",
+      "options" : null,
+      "required": true,
+      "value": null
+    },
+    {
+      "name": "num_years",
+      "type": "int",
+      "prompt": "How many years will interest accrue?",
+      "options" : null,
+      "required": true,
+      "value": null
+    },
+    {
+      "name": "compounding_freq",
+      "type": "str",
+      "prompt": "How frequently will interest compound?",
+      "options" : [{"daily" : 365}, {"weekly" : 52}, {"monthly" : 12}, {"yearly" : 1}],
+      "required": true,
+      "value": null
+    },
+    {
+      "name": "periodic_contribution",
+      "type": "int",
+      "prompt": "Would you like to continue contributing money over the life of the compound interest?  Enter an integer greater than 1 if yes, or 0 if no",
+      "options" : null,
+      "required": false,
+      "value": null
+    },
+    {
+      "name": "rate_range",
+      "type": "int",
+      "prompt": "Would you like to calculate based on a range of interest rates?  Enter an integer between 1 and 5 if yes, or 0 if no",
+      "options" : null,
+      "required": false,
+      "value": null
+    }
+  ]
+}
