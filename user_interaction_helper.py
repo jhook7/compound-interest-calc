@@ -1,9 +1,10 @@
 import json
 
 
-prompt_obj_list = []
 
 prompt_obj_dict = {}
+
+type_dict = {"float" : float, "str" : str, "int" : int, "bool" : bool}
 
 
 def request_user_inputs():
@@ -13,7 +14,7 @@ def request_user_inputs():
     print("Hi there, I'll help you calculate compound interest, but first I'll need a couple of pieces of information from you.")
 
 
-    for prompt_obj in prompt_obj_dict.values:
+    for prompt_obj in prompt_obj_dict.values():
 
         bad_input = True
 
@@ -25,6 +26,8 @@ def request_user_inputs():
 
             if not bad_input:
                 prompt_obj.value = user_input
+
+
             else:
                 print(f"Bad value - we need a {prompt_obj.type}. Try again.")
 
@@ -53,14 +56,13 @@ def create_prompt_list():
 
 def user_input_validator(user_input, prompt_obj):
 
-    type_dict = {"float" : float, "str" : str, "int" : int, "bool" : bool}
-
 
     bad_input = True
 
 
     if isinstance(type_dict[prompt_obj.type](user_input), type_dict[prompt_obj.type]):
         bad_input = False
+        
 
 
     return bad_input
