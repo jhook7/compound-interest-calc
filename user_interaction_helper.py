@@ -9,7 +9,7 @@ type_dict = {"float" : float, "str" : str, "int" : int, "bool" : bool}
 
 def request_user_inputs():
 
-    create_prompt_list()
+    create_prompt_dict()
 
     print("Hi there, I'll help you calculate compound interest, but first I'll need a couple of pieces of information from you.")
 
@@ -36,7 +36,7 @@ def request_user_inputs():
 
 
 
-def create_prompt_list():
+def create_prompt_dict():
 
 
     with open("data_inputs.json", "r") as inputs_file:
@@ -46,8 +46,6 @@ def create_prompt_list():
         for json_obj in data["prompts"]:
 
             prompt_obj = Prompt_Obj(json_obj["name"], json_obj["type"], json_obj["prompt"], json_obj["options"], json_obj["required"], json_obj["value"])
-
-         #   prompt_obj_list.append(prompt_obj)
 
             prompt_obj_dict[prompt_obj.name] = prompt_obj
 
