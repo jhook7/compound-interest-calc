@@ -22,10 +22,10 @@ def request_user_inputs():
 
             user_input = input(f'{prompt_obj.prompt}: ')
 
-            bad_input = user_input_validator(user_input, prompt_obj)
+            bad_input, validator_result = user_input_validator(user_input, prompt_obj)
 
             if not bad_input:
-                prompt_obj.value = user_input
+                prompt_obj.value = validator_result
 
 
             else:
@@ -56,14 +56,41 @@ def user_input_validator(user_input, prompt_obj):
 
 
     bad_input = True
+    validated_value = None
 
 
-    if isinstance(type_dict[prompt_obj.type](user_input), type_dict[prompt_obj.type]):
+    if prompt_obj.name == 'compounding_freq':
+
+        compounding_freq_option_keys = []
+
+        # prompt_obj.options is a list of dicts. For each dict object
+        for dict in prompt_obj.options:
+            # find the key and add it to the list
+            for key in dict.keys():
+                compounding_freq_option_keys.append(key)
+
+        # if the user input isn't in the list, its no good
+        if user_input not in compounding_freq_option_keys:
+            return bad_input, validated_value
+
+
+
+    try:
+
+        validated_value = type_dict[prompt_obj.type](user_input)
+
+        print(f'prompt_obj.type - {prompt_obj.type} validated_value - {type(validated_value)}')
+
         bad_input = False
-        
+
+    except Exception as e:
+
+        print(e)
 
 
-    return bad_input
+
+
+    return bad_input, validated_value
 
 
 
